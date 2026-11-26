@@ -10,12 +10,32 @@ on:
     - 'requirements.txt'
     - 'db/**'
     - 'init_db.sh'
+    - 'tests/**'
+    - '.github/workflows/docker-build.yml'
+  pull_request:
   schedule:
     - cron: '0 0 3 * *'
   workflow_dispatch:
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build image and start stack
+        run: docker compose -f tests/compose.yaml up -d --build --wait
+      - name: Smoke test
+        run: ./tests/smoke.sh
+      - name: Container logs
+        if: always()
+        run: docker compose -f tests/compose.yaml logs
+      - name: Tear down
+        if: always()
+        run: docker compose -f tests/compose.yaml down -v
+
   docker-build:
+    needs: test
+    if: github.event_name != 'pull_request'
     uses: Identicum/github-actions/.github/workflows/docker-build-autotag.yml@main
     with:
       image_name: ${{ github.event.repository.name }}
