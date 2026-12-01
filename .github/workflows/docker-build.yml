@@ -9,8 +9,9 @@ on:
     - 'Dockerfile'
     - 'requirements.txt'
     - 'db/**'
-    - 'init_db.sh'
+    - 'entrypoint.sh'
     - 'tests/**'
+    - 'localhost/*.env'
     - '.github/workflows/docker-build.yml'
   pull_request:
   schedule:

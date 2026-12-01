@@ -7,5 +7,9 @@ COPY ./app/ /app
 
 RUN apk add --no-cache postgresql-client
 COPY ./db/ /db/
-COPY init_db.sh /init_db.sh
-RUN chmod +x /init_db.sh
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENV INITIALIZE_DATABASE=false
+
+ENTRYPOINT ["/entrypoint.sh"]

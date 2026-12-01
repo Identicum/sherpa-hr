@@ -1,14 +1,13 @@
 # Smoke-test stack: builds the image from this repo (no app/ bind mount,
-# so the code baked into the image is what gets tested) against a fresh db.
+# so the code baked into the image is what gets tested) against a fresh db,
+# which the hr container initializes (INITIALIZE_DATABASE=true).
 name: sherpa-hr-test
 
 services:
     db:
         image: ghcr.io/identicum/postgres:16
-        environment:
-            POSTGRES_PASSWORD: identicum
-        volumes:
-            - ../db/:/docker-entrypoint-initdb.d/:ro
+        env_file:
+            - ../localhost/db.env
 
     hr:
         build:
@@ -17,8 +16,9 @@ services:
         image: sherpa-hr:test
         ports:
             - 8080:5000
-        environment:
-            LOG_LEVEL: DEBUG
+        env_file:
+            - ../localhost/db.env
+            - ../localhost/hr.env
         depends_on:
             db:
                 condition: service_healthy
