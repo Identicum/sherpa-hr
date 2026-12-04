@@ -32,6 +32,7 @@ Four read-only SQL views compute derived/aggregated data (see [db/hr_0.sql](db/h
 - **Marshmallow** ([app/schemas.py](app/schemas.py)) — serialization schemas, also used to auto-generate Swagger definitions.
 - **Flasgger** — serves interactive API docs at `/apidocs/`.
 - **Bootstrap 5** server-rendered templates ([app/templates/](app/templates/)) — a minimal nav bar with a page per resource (Persons, Departments, Positions, Employees, Contractors) plus a link to Swagger.
+- **Works offline** — Bootstrap and Bootstrap Icons are bundled in [app/static/vendor/](app/static/vendor/) (versions in `VERSIONS`) and served by the app, and the Swagger UI loads no web fonts, so a workstation without internet access sees the app correctly. To upgrade a library, change its version in [scripts/update_vendor.py](scripts/update_vendor.py), run `python3 scripts/update_vendor.py` and commit the result. The smoke test fails if a page loads CSS or JS from the internet.
 - **PostgreSQL** — schema and views ([db/hr_0.sql](db/hr_0.sql)) plus seed data (Beatles + a couple of contractors, [db/hr_data.sql](db/hr_data.sql)) loaded on first container start.
 
 ### Web UI (`/persons`, `/departments`, `/positions`, `/employees`, `/contractors`)
